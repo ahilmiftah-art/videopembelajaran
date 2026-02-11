@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Video Interaktif: Akhlak Jujur</title>
+    <style>
+        body { background: #2c3e50; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; overflow: hidden; }
+        
+        #video-container {
+            width: 800px;
+            height: 450px;
+            background: linear-gradient(#87CEEB 70%, #4CAF50 30%);
+            border: 10px solid #ecf0f1;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        /* Elemen Lingkungan */
+        .sun { position: absolute; top: 30px; right: 50px; font-size: 60px; animation: shine 3s infinite alternate; }
+        @keyframes shine { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+        /* Karakter */
+        #character {
+            position: absolute;
+            bottom: 80px;
+            left: -150px;
+            font-size: 80px;
+            transition: all 1.5s ease;
+            z-index: 10;
+        }
+
+        /* Balon Dialog */
+        #speech-bubble {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 20px;
+            border-radius: 30px;
+            width: 80%;
+            text-align: center;
+            font-size: 22px;
+            display: none;
+            box-shadow: 0 10px 0 #bdc3c7;
+        }
+
+        /* Menu Interaktif */
+        #quiz-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 20px;
+            display: none;
+            text-align: center;
+            z-index: 100;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .btn:hover { background: #2ecc71; transform: translateY(-3px); }
+        #start-screen { position: absolute; z-index: 200; background: rgba(0,0,0,0.8); width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; color: white; flex-direction: column; }
+    </style>
+</head>
+<body>
+
+    <div id="video-container">
+        <div id="start-screen">
+            <h1>Video Pembelajaran Interaktif</h1>
+            <p>Topik: Penerapan Jujur dalam Kehidupan</p>
+            <button class="btn" onclick="startApp()">MULAI VIDEO</button>
+        </div>
+
+        <div class="sun">☀️</div>
+        <div id="speech-bubble"></div>
+        <div id="character">👦</div>
+
+        <div id="quiz-container">
+            <h3 id="quiz-question">Apa yang akan kamu lakukan?</h3>
+            <button class="btn" onclick="userChoice('jujur')">Berkata Jujur</button>
+            <button class="btn" onclick="userChoice('bohong')" style="background:#c0392b">Berdusta</button>
+        </div>
+    </div>
+
+    <script>
+        const char = document.getElementById('character');
+        const bubble = document.getElementById('speech-bubble');
+        const quiz = document.getElementById('quiz-container');
+        const startScreen = document.getElementById('start-screen');
+
+        // Fungsi Suara (Text-to-Speech)
+        function bicara(teks) {
+            const uttr = new SpeechSynthesisUtterance(teks);
+            uttr.lang = 'id-ID'; // Menggunakan bahasa Indonesia
+            uttr.rate = 0.9;
+            speechSynthesis.speak(uttr);
+            bubble.innerText = teks;
+        }
+
+        function startApp() {
+            startScreen.style.display = 'none';
+            bubble.style.display = 'block';
+            scene1();
+        }
+
+        function scene1() {
+            char.style.left = '100px';
+            bicara("Halo teman-teman! Hari ini kita akan belajar tentang pentingnya bersikap jujur.");
+            
+            setTimeout(() => {
+                bicara("Jujur artinya kesesuaian antara ucapan dan perbuatan. Tidak ditambah-tambah dan tidak dikurangi.");
+            }, 5000);
+
+            setTimeout(() => {
+                char.style.left = '300px';
+                bicara("Bayangkan, kamu tidak sengaja memecahkan vas bunga kesayangan Ibu saat bermain bola.");
+                char.innerText = "⚽💨🏺";
+            }, 10000);
+
+            setTimeout(() => {
+                char.innerText = "😨";
+                bicara("Aduh! Sekarang, apa yang harus kamu lakukan?");
+                quiz.style.display = 'block'; // Munculkan pilihan interaktif
+            }, 15000);
+        }
+
+        function userChoice(pilihan) {
+            quiz.style.display = 'none';
+            if(pilihan === 'jujur') {
+                char.innerText = "😇";
+                bicara("Hebat! Kamu memilih jujur. Ibu mungkin sedih vasnya pecah, tapi Ibu bangga karena kamu berani berterus terang.");
+                setTimeout(sceneEnd, 6000);
+            } else {
+                char.innerText = "🤥";
+                bicara("Oh tidak, berbohong membuat hati tidak tenang dan Ibu akan semakin kecewa jika tahu kebenarannya nanti.");
+                setTimeout(() => {
+                    bicara("Mari kita coba lagi dan pilih kejujuran!");
+                    quiz.style.display = 'block';
+                }, 6000);
+            }
+        }
+
+        function sceneEnd() {
+            char.style.left = '850px';
+            bicara("Ingat ya, jujur itu hebat, jujur itu keren! Sampai jumpa di pelajaran berikutnya.");
+            setTimeout(() => {
+                location.reload(); // Reset video
+            }, 7000);
+        }
+    </script>
+</body>
+</html>
